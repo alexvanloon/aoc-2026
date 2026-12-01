@@ -6,7 +6,6 @@ find_password(File) :-
     rotate(List, 50, 0, Count),
     writeln(Count).
 
-
 rotate([], Position, Count, Out) :- Out = Count.
 
 rotate([Action | List], Position, Count, Out) :-
@@ -18,8 +17,6 @@ rotate([Action | List], Position, Count, Out) :-
         NewPosition is Position + Amount, Prev is floor(Position/100), Next is floor(NewPosition/100)
     ),
     NewCount is Count + abs(Prev - Next),
-    format("PreviousPost: ~w, NewPos: ~w, PrevCheck: ~w, NextCheck: ~w NewCount: ~w~n", [Position, NewPosition, Prev, Next, NewCount]),
     rotate(List, NewPosition, NewCount, Out).
-
 
 :- find_password('data.txt').
