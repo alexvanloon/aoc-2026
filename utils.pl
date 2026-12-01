@@ -1,13 +1,10 @@
-read_numbers_to_list(File, L) :-
+read_to_list(File, L) :-
     read_file_to_string(File, Content, []),
     split_string(Content, "\n", "\n", L).
-
 
 get_from_dict_or_default(Dict, Key, Default, Value) :-
     atom_string(AtomKey, Key),
     get_dict(AtomKey, Dict, Value) -> true ; Value = 0.
-
-
 
 merge_pairs([X], Out) :-
     Out = [X].
@@ -20,7 +17,6 @@ merge_pairs(List, Out) :-
   merge_pairs(FirstHalf, OutLeft),
   merge_pairs(SecondHalf,OutRight),
   zip_pairs(OutLeft, OutRight, Out).
-
 
 take_half_list(List, FirstHalf, SecondHalf) :-
   length(List, Length),

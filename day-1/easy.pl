@@ -2,7 +2,7 @@
 :- ['../utils.pl'].
 
 count_numbers(File) :-
-    read_numbers_to_list(File, L),
+    read_to_list(File, L),
     populate_dict(L, Out),
     sort_dict(Out, CountedResult),
     produce_output(CountedResult).
